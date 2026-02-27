@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { APIService } from '../services/APIService';
+import VideoPlayer from './VideoPlayer/VideoPlayer';
 
 const BannerContainer = styled.header`
   color: white;
@@ -65,6 +66,7 @@ const BannerFadeBottom = styled.div`
 
 const Banner = () => {
   const [movie, setMovie] = useState(null);
+  const [showPlayer, setShowPlayer] = useState(false);
 
   useEffect(() => {
     const fetchBannerMovie = async () => {
@@ -93,7 +95,8 @@ const Banner = () => {
   };
 
   return (
-    <BannerContainer 
+    <>
+      <BannerContainer 
       style={{
         backgroundImage: movie ? `url(${APIService.getImageUrl(movie.backdrop_path)})` : 'none',
         backgroundSize: 'cover',
@@ -105,7 +108,7 @@ const Banner = () => {
           {movie?.title || movie?.name || movie?.original_name}
         </BannerTitle>
         <BannerButtons>
-          <button>Play</button>
+          <button onClick={() => setShowPlayer(true)}>Play</button>
           <button>My List</button>
         </BannerButtons>
         <BannerDescription>
@@ -114,6 +117,13 @@ const Banner = () => {
       </BannerContent>
       <BannerFadeBottom />
     </BannerContainer>
+      {showPlayer && (
+        <VideoPlayer 
+          movie={movie} 
+          onClose={() => setShowPlayer(false)} 
+        />
+      )}
+    </>
   );
 };
 

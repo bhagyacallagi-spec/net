@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { APIService } from '../services/APIService';
+import MovieDetails from './MovieDetails';
 
 const RowContainer = styled.div`
   margin-left: 20px;
@@ -53,6 +54,7 @@ const RowContainer = styled.div`
 
 const Row = ({ title, fetchUrl, isLargeRow = false }) => {
   const [movies, setMovies] = useState([]);
+  const [selectedMovie, setSelectedMovie] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -68,7 +70,8 @@ const Row = ({ title, fetchUrl, isLargeRow = false }) => {
   }, [title, fetchUrl]);
 
   return (
-    <RowContainer>
+    <>
+      <RowContainer>
       <h2>{title}</h2>
       <div className="row_posters">
         {movies.map((movie) => (
@@ -77,10 +80,19 @@ const Row = ({ title, fetchUrl, isLargeRow = false }) => {
             className={`row_poster ${isLargeRow && 'row_posterLarge'}`}
             src={APIService.getImageUrl(movie.poster_path)}
             alt={movie.name || movie.title}
+            onClick={() => setSelectedMovie(movie)}
+            style={{ cursor: 'pointer' }}
           />
         ))}
       </div>
     </RowContainer>
+      {selectedMovie && (
+        <MovieDetails 
+          movie={selectedMovie} 
+          onClose={() => setSelectedMovie(null)} 
+        />
+      )}
+    </>
   );
 };
 
